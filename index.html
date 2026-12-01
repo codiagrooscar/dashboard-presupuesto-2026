@@ -1728,10 +1728,15 @@
           <!-- PERIOD SELECTOR -->
           <div class="period-switcher" id="periodSwitcher">
             <span class="period-label" id="periodLabel">PERÍODO:</span>
-            <button class="period-btn active" id="pbtn-2026-11" onclick="switchPeriod('2026-11')">
+            <button class="period-btn active" id="pbtn-2026-12" onclick="switchPeriod('2026-12')">
               <span class="period-dot active"></span>
+              <span id="pbtn-2026-12-text">Diciembre 2026</span>
+              <span class="tab-badge badge-success" id="pbtn-2026-12-badge" style="font-size:0.65rem">En Curso</span>
+            </button>
+            <button class="period-btn" id="pbtn-2026-11" onclick="switchPeriod('2026-11')">
+              <span class="period-dot"></span>
               <span id="pbtn-2026-11-text">Noviembre 2026</span>
-              <span class="tab-badge badge-success" id="pbtn-2026-11-badge" style="font-size:0.65rem">En Curso</span>
+              <span class="tab-badge badge-neutral" id="pbtn-2026-11-badge" style="font-size:0.65rem">Cerrado</span>
             </button>
             <button class="period-btn" id="pbtn-2026-10" onclick="switchPeriod('2026-10')">
               <span class="period-dot"></span>
@@ -2664,10 +2669,14 @@
       // Period Switcher
       const periodLabel = document.getElementById('periodLabel');
       if (periodLabel) periodLabel.innerText = t('period_label');
+      const pbtnDic = document.getElementById('pbtn-2026-12-text');
+      if (pbtnDic) pbtnDic.innerText = (currentLang === 'en' ? 'December 2026' : 'Diciembre 2026');
+      const pbtnDicBadge = document.getElementById('pbtn-2026-12-badge');
+      if (pbtnDicBadge) pbtnDicBadge.innerText = t('in_progress');
       const pbtnNov = document.getElementById('pbtn-2026-11-text');
       if (pbtnNov) { const novVal = t('period_nov'); pbtnNov.innerText = (novVal && novVal !== 'period_nov') ? novVal : (currentLang === 'en' ? 'November 2026' : 'Noviembre 2026'); }
       const pbtnNovBadge = document.getElementById('pbtn-2026-11-badge');
-      if (pbtnNovBadge) pbtnNovBadge.innerText = t('in_progress');
+      if (pbtnNovBadge) pbtnNovBadge.innerText = t('closed');
       const pbtnOct = document.getElementById('pbtn-2026-10-text');
       if (pbtnOct) pbtnOct.innerText = t('period_oct');
       const pbtnOctBadge = document.getElementById('pbtn-2026-10-badge');
@@ -3297,7 +3306,7 @@
       }
       const elLive = document.getElementById('headerLiveBadge');
       if (elLive) {
-        if (currentPeriod === '2026-09') {
+        if (currentPeriod === '2026-09' || currentPeriod === '2026-10' || currentPeriod === '2026-11') {
           elLive.innerText = t('badge_closed');
           elLive.className = 'tab-badge badge-neutral';
         } else if (currentPeriod === 'acumulado') {
